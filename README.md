@@ -12,7 +12,7 @@ Feito com Next.js, TypeScript e Tailwind CSS. O projeto é construído em partes
 | 4 | `feat/sanity` | Painel Sanity em /studio para a loja cadastrar produtos, categorias e ajustes |
 | 5 | `feat/efeitos` | Entrada animada, antes e depois, ambientes, trilho "Los más vendidos" e botão de luz (GSAP) |
 | 6 | `feat/asistente-ia` | Assistente no canto do site (IA com chave; respostas prontas sem chave) e WhatsApp no rodapé |
-| 7 | `chore/deploy` | Publicação na Netlify e documentação final |
+| 7 | `chore/deploy` | Configuração da Netlify, robots.txt e sitemap para o Google, guia de publicação |
 
 ## Rodar no computador
 
@@ -61,3 +61,33 @@ O chat "¿Te ayudo?" responde com os produtos, preços, estoque e ajustes do pai
 - **Com IA:** crie uma chave em console.anthropic.com → API Keys e coloque em `ANTHROPIC_API_KEY` no `.env.local` (e nas variáveis da Netlify). É paga por uso.
 - Limite de 10 perguntas por minuto por pessoa, para ninguém gastar a conta.
 - O número do WhatsApp vai em `NEXT_PUBLIC_WHATSAPP` (só números, com 598).
+
+## Publicar na Netlify (parte 7)
+
+O arquivo `netlify.toml` já diz como construir o site. A Netlify instala sozinha o adaptador de Next.js.
+
+1. app.netlify.com → **Add new project → Import an existing project → GitHub** → escolha `tu-hogar-con-estilo`.
+2. Antes de publicar, em **Environment variables**, adicione:
+
+   | Variável | Valor |
+   |---|---|
+   | `NEXT_PUBLIC_SITE_URL` | o endereço do site, ex.: `https://tuhogarconestilo.netlify.app` |
+   | `NEXT_PUBLIC_WHATSAPP` | WhatsApp da loja, só números com 598 |
+   | `NEXT_PUBLIC_SANITY_PROJECT_ID` | o Project ID do Sanity |
+   | `NEXT_PUBLIC_SANITY_DATASET` | `production` |
+   | `SANITY_REVALIDATE_SECRET` | uma senha longa (a mesma do webhook) |
+   | `ANTHROPIC_API_KEY` | opcional, só se for usar a IA |
+
+   O `SANITY_WRITE_TOKEN` **não** vai para a Netlify: ele só serve para o `npm run sembrar`.
+3. Clique em **Deploy**. Depois, em **Site configuration → Change site name**, dá para escolher o nome do endereço.
+4. No Sanity (sanity.io/manage → **API → CORS origins**), adicione o endereço do site com **Allow credentials**.
+5. Crie o webhook do Sanity (ver acima) com o endereço do site.
+
+**Quanto gasta:** cada publicação (deploy) usa créditos da Netlify. Mudanças de produtos no painel
+**não** fazem deploy: o site busca os dados no Sanity. Só gasta deploy quando muda o código.
+
+**Depois de publicado, confira:**
+- A página inicial, um produto, o carrinho e o pedido pelo WhatsApp.
+- `/studio` abre e deixa entrar.
+- Mudar um preço no painel e ver no site (na hora, com webhook; em alguns minutos, sem).
+- `/robots.txt` e `/sitemap.xml` com o endereço certo.

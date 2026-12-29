@@ -22,7 +22,7 @@ export function linkWhatsapp(mensaje: string) {
   return TIENDA.whatsapp ? `https://wa.me/${TIENDA.whatsapp}?text=${texto}` : `https://wa.me/?text=${texto}`;
 }
 
-/** Número do WhatsApp para mostrar: 59891738741 → +598 91 738 741 */
+/** Número do WhatsApp para mostrar: 59899123456 → +598 99 123 456 */
 export function telefonoVisible(numero = TIENDA.whatsapp) {
   if (/^598\d{8}$/.test(numero)) {
     const r = numero.slice(3);
