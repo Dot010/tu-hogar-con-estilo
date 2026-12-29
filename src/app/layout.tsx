@@ -23,9 +23,18 @@ export const viewport: Viewport = {
   themeColor: "#2a2a2a",
 };
 
+/*
+  Roda antes de a página aparecer: marca que há JavaScript (para a animação
+  do título) e reaplica a luz apagada, se a pessoa deixou assim da última vez.
+*/
+const SCRIPT_INICIO = `try{var d=document.documentElement;d.classList.add("js");if(localStorage.getItem("thce-luz")==="apagada")d.classList.add("night")}catch(e){}`;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="es-UY" className="h-full antialiased">
+    <html lang="es-UY" className="h-full antialiased" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: SCRIPT_INICIO }} />
+      </head>
       <body className="flex min-h-full flex-col">
         <a href="#contenido" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-bg">
           Saltar al contenido

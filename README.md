@@ -10,7 +10,7 @@ Feito com Next.js, TypeScript e Tailwind CSS. O projeto é construído em partes
 | 2 | `feat/catalogo` | Catálogo com filtro animado (GSAP Flip) e página do produto |
 | 3 | `feat/carrinho-whatsapp` | Carrinho (salvo no navegador) e pedido pronto pelo WhatsApp |
 | 4 | `feat/sanity` | Painel Sanity em /studio para a loja cadastrar produtos, categorias e ajustes |
-| 5 | `feat/efeitos` | Animações com GSAP |
+| 5 | `feat/efeitos` | Entrada animada, antes e depois, ambientes, trilho "Los más vendidos" e botão de luz (GSAP) |
 | 6 | `feat/asistente-ia` | Assistente que responde as clientes |
 | 7 | `chore/deploy` | Publicação na Netlify e documentação final |
 

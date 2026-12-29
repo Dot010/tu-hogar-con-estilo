@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Logo } from "./Logo";
 import { CarritoBoton } from "./carrito/CarritoBoton";
+import { LuzBoton } from "./efectos/LuzBoton";
 
 const LINKS = [
   { href: "/#productos", label: "Productos" },
@@ -22,7 +23,8 @@ export function Header() {
             </Link>
           ))}
         </nav>
-        <div className="ml-auto sm:ml-0">
+        <div className="ml-auto flex items-center gap-3 sm:ml-0">
+          <LuzBoton />
           <CarritoBoton />
         </div>
       </div>

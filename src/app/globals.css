@@ -60,6 +60,52 @@ h2 {
   outline-offset: 3px;
 }
 
+body {
+  transition: background-color 0.3s;
+}
+
+/* Título da entrada: espera o JavaScript dividir as linhas (ver Hero.tsx). */
+html.js .hero-titulo {
+  visibility: hidden;
+  animation: mostrar-titulo 0s 2.5s forwards; /* segurança, se o JS falhar */
+}
+@keyframes mostrar-titulo {
+  to {
+    visibility: visible;
+  }
+}
+
+/* Desenhos das salas no modo noite */
+.sala-dim,
+.sala-glow {
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.8s;
+}
+html.night .sala-dim {
+  opacity: 0.5;
+}
+html.night .sala-dim-janela {
+  opacity: 0.85;
+}
+html.night .sala-glow {
+  opacity: 1;
+  animation: parpadeo 0.8s 0.35s backwards; /* a luminária acende piscando */
+}
+@keyframes parpadeo {
+  0% { opacity: 0; }
+  10% { opacity: 0.7; }
+  22% { opacity: 0.1; }
+  32% { opacity: 0.9; }
+  46% { opacity: 0.3; }
+  100% { opacity: 1; }
+}
+
+/* Fotos e desenhos dos produtos um pouco mais suaves à noite */
+html.night [data-producto-img] {
+  filter: brightness(0.88);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
