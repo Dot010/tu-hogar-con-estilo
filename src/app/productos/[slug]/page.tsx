@@ -6,9 +6,12 @@ import { ProductoImagen } from "@/components/ProductoImagen";
 import { AgregarBoton } from "@/components/carrito/AgregarBoton";
 import { getCategorias, getProducto, getProductos, textoStock } from "@/lib/catalogo";
 import { linkWhatsapp, precio } from "@/lib/tienda";
+import { sanityConfigurado } from "@/sanity/env";
 
 export async function generateStaticParams() {
   const productos = await getProductos();
+  // Com o painel ainda vazio, o Next exige pelo menos um caminho: este vira "não encontrado".
+  if (productos.length === 0) return [{ slug: "sin-productos" }];
   return productos.map((p) => ({ slug: p.slug }));
 }
 
@@ -101,7 +104,7 @@ async function ProductoDetalle({ params }: { params: PageProps<"/productos/[slug
               {agotado ? "Consultar disponibilidad" : "Consultar por WhatsApp"}
             </a>
           </div>
-          <p className="text-[13px] text-mut">Producto y precio de ejemplo.</p>
+          {!sanityConfigurado && <p className="text-[13px] text-mut">Producto y precio de ejemplo.</p>}
         </div>
       </div>
 

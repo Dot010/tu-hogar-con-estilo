@@ -1,98 +1,91 @@
-import { cacheLife } from "next/cache";
+import { cacheLife, cacheTag } from "next/cache";
+import { defineQuery } from "next-sanity";
+import { client } from "@/sanity/client";
 import type { TipoIlustracion } from "@/components/Ilustracion";
+import { CATEGORIAS, PRODUCTOS } from "./ejemplos";
+import type { Ajustes, Categoria, Producto } from "./tipos";
 
-export type Categoria = {
-  slug: string;
-  nombre: string;
-};
-
-export type Imagen = {
-  url: string;
-  alt: string;
-};
-
-export type Producto = {
-  slug: string;
-  nombre: string;
-  categoria: string; // slug da categoria
-  precio: number; // em pesos uruguaios
-  descripcion: string;
-  medidas?: string;
-  /** null = a loja não controla estoque desse produto */
-  stock: number | null;
-  destacado: boolean;
-  imagenes: Imagen[];
-  /** Desenho usado enquanto o produto não tem foto */
-  ilustracion?: { tipo: TipoIlustracion; color: string; fondo: string };
-};
+export type { Ajustes, Categoria, Imagen, Producto } from "./tipos";
 
 /*
-  Por enquanto os produtos são de exemplo e ficam aqui no código.
-  Na parte 4 (Sanity), estas funções passam a buscar os produtos do painel,
-  sem mudar nada nas páginas.
+  De onde vêm os produtos:
+  - com o Sanity configurado (.env.local), do painel da Yennifer;
+  - sem ele, dos produtos de exemplo (src/lib/ejemplos.ts).
+  As páginas não precisam saber qual dos dois está sendo usado.
+
+  Cache: cada consulta fica guardada por alguns minutos (cacheLife "minutes").
+  Quando a Yennifer publica algo, o webhook /api/revalidar limpa a tag "sanity"
+  e a mudança aparece na hora.
 */
 
-const CATEGORIAS: Categoria[] = [
-  { slug: "living", nombre: "Living" },
-  { slug: "dormitorio", nombre: "Dormitorio" },
-  { slug: "cocina", nombre: "Cocina" },
-  { slug: "plantas", nombre: "Plantas" },
-];
-
-const P = (
-  slug: string,
-  nombre: string,
-  categoria: string,
-  precio: number,
-  tipo: TipoIlustracion,
-  color: string,
-  fondo: string,
-  descripcion: string,
-  extra: Partial<Producto> = {},
-): Producto => ({
-  slug,
+const CAMPOS_PRODUCTO = `
+  "slug": slug.current,
   nombre,
-  categoria,
+  "categoria": categoria->slug.current,
   precio,
-  descripcion,
-  stock: null,
-  destacado: false,
-  imagenes: [],
-  ilustracion: { tipo, color, fondo },
-  ...extra,
-});
+  "descripcion": coalesce(descripcion, ""),
+  medidas,
+  "stock": select(controlarStock == true => coalesce(stock, 0), null),
+  "destacado": coalesce(destacado, false),
+  "imagenes": coalesce(imagenes[defined(asset)]{ "url": asset->url, "alt": coalesce(alt, "") }, []),
+  ilustracion
+`;
 
-const PRODUCTOS: Producto[] = [
-  P("jarron-duna", "Jarrón Duna", "living", 1290, "vaso", "#b08d6e", "#f4efe9", "Cerámica mate hecha a mano, ideal con ramas secas o flores de estación.", { medidas: "28 cm de alto", stock: 6, destacado: true }),
-  P("lampara-lume", "Lámpara Lume", "dormitorio", 2450, "luminaria", "#2a2a2a", "#f1ede8", "Luz cálida y suave para la mesa de luz. Lámpara LED incluida.", { medidas: "40 cm de alto", stock: 3, destacado: true }),
-  P("almohadon-trama", "Almohadón Trama", "living", 890, "almofada", "#9c948c", "#f4efe9", "Funda de algodón con cierre y relleno de fibra.", { medidas: "45 × 45 cm", stock: 12 }),
-  P("silla-nido", "Silla Nido", "living", 6900, "cadeira", "#b08d6e", "#efeae4", "Asiento tapizado y patas de madera maciza.", { medidas: "80 × 52 × 50 cm", stock: 2, destacado: true }),
-  P("espejo-sol", "Espejo Sol", "dormitorio", 3200, "espelho", "#c2a27f", "#f6f2ec", "Marco metálico dorado mate. Viene listo para colgar.", { medidas: "60 cm de diámetro", stock: 4 }),
-  P("costilla-de-adan", "Costilla de Adán", "plantas", 1150, "planta", "#7d8f6e", "#eef0ea", "Fácil de cuidar, va bien a media sombra. Incluye maceta de cerámica.", { stock: 5, destacado: true }),
-  P("reloj-aurora", "Reloj Aurora", "cocina", 1590, "relogio", "#2a2a2a", "#f4efe9", "Silencioso, sin el tic tac. Funciona con una pila AA.", { medidas: "30 cm de diámetro", stock: 7 }),
-  P("taza-barro", "Taza Barro", "cocina", 490, "caneca", "#c49a7c", "#f6efe8", "Cerámica esmaltada, apta para microondas y lavavajillas.", { medidas: "350 ml", stock: 20 }),
-  P("manta-sierra", "Manta Sierra", "dormitorio", 2190, "manta", "#9c948c", "#f1ede8", "Tejido grueso, perfecta para el pie de la cama.", { medidas: "130 × 170 cm", stock: 0 }),
-  P("vela-ambar", "Vela Ámbar", "living", 690, "vela", "#d6b99c", "#f6f1ea", "Cera de soja con aroma a vainilla. 40 horas de duración.", { stock: 15 }),
-  P("potus", "Potus", "plantas", 780, "planta", "#8fa07e", "#eef0ea", "Planta colgante, linda en estantes altos.", { stock: 8 }),
-  P("set-de-tazas", "Set de tazas", "cocina", 1390, "caneca", "#2a2a2a", "#f1ede8", "Cuatro tazas de cerámica esmaltada en tonos neutros.", { stock: 3 }),
-];
+const qCategorias = defineQuery(`*[_type == "categoria" && defined(slug.current)] | order(orden asc, nombre asc){ "slug": slug.current, nombre }`);
+const qProductos = defineQuery(`*[_type == "producto" && defined(slug.current)] | order(destacado desc, _createdAt desc){ ${CAMPOS_PRODUCTO} }`);
+const qProducto = defineQuery(`*[_type == "producto" && slug.current == $slug][0]{ ${CAMPOS_PRODUCTO} }`);
+const qAjustes = defineQuery(`*[_id == "ajustes"][0]{ envios, pagos, horario, retiro }`);
+
+type ProductoSanity = Omit<Producto, "ilustracion" | "medidas" | "imagenes"> & {
+  medidas: string | null;
+  imagenes: { url: string; alt: string }[] | null;
+  ilustracion: { tipo: string; color: string; fondo: string } | null;
+};
+
+function normalizar(p: ProductoSanity): Producto {
+  return {
+    ...p,
+    medidas: p.medidas ?? undefined,
+    imagenes: p.imagenes ?? [],
+    ilustracion: p.ilustracion ? { ...p.ilustracion, tipo: p.ilustracion.tipo as TipoIlustracion } : undefined,
+  };
+}
 
 export async function getCategorias(): Promise<Categoria[]> {
   "use cache";
   cacheLife("minutes");
-  return CATEGORIAS;
+  cacheTag("sanity");
+  if (!client) return CATEGORIAS;
+  return client.fetch<Categoria[]>(qCategorias);
 }
 
 export async function getProductos(): Promise<Producto[]> {
   "use cache";
   cacheLife("minutes");
-  return PRODUCTOS;
+  cacheTag("sanity");
+  if (!client) return PRODUCTOS;
+  const lista = await client.fetch<ProductoSanity[]>(qProductos);
+  return lista.map(normalizar);
 }
 
 export async function getProducto(slug: string): Promise<Producto | null> {
   "use cache";
   cacheLife("minutes");
-  return PRODUCTOS.find((p) => p.slug === slug) ?? null;
+  cacheTag("sanity");
+  if (!client) return PRODUCTOS.find((p) => p.slug === slug) ?? null;
+  const p = await client.fetch<ProductoSanity | null>(qProducto, { slug });
+  return p ? normalizar(p) : null;
+}
+
+const AJUSTES_VACIOS: Ajustes = { envios: "", pagos: "", horario: "", retiro: "" };
+
+export async function getAjustes(): Promise<Ajustes> {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("sanity");
+  if (!client) return AJUSTES_VACIOS;
+  const a = await client.fetch<Partial<Ajustes> | null>(qAjustes);
+  return { ...AJUSTES_VACIOS, ...Object.fromEntries(Object.entries(a ?? {}).filter(([, v]) => v != null)) };
 }
 
 /** Texto curto do estoque para mostrar na página do produto. */

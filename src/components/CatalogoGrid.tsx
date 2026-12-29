@@ -14,13 +14,15 @@ gsap.registerPlugin(Flip);
 type Props = {
   productos: Producto[];
   categorias: Categoria[];
+  /** true enquanto o site usa os produtos de exemplo (Sanity sem configurar) */
+  ejemplo?: boolean;
 };
 
 /**
  * Grade de produtos com filtro por categoria e troca de tamanho.
  * O GSAP Flip anima a troca: os cards deslizam para o lugar novo em vez de pular.
  */
-export function CatalogoGrid({ productos, categorias }: Props) {
+export function CatalogoGrid({ productos, categorias, ejemplo = false }: Props) {
   const [filtro, setFiltro] = useState("todos");
   const [grande, setGrande] = useState(false);
   const grid = useRef<HTMLUListElement>(null);
@@ -114,7 +116,8 @@ export function CatalogoGrid({ productos, categorias }: Props) {
           );
         })}
       </ul>
-      <p className="mt-5 text-[13px] text-mut">Productos y precios de ejemplo.</p>
+      {productos.length === 0 && <p className="text-lg text-mut">Muy pronto vas a ver los productos acá.</p>}
+      {ejemplo && <p className="mt-5 text-[13px] text-mut">Productos y precios de ejemplo.</p>}
     </div>
   );
 }
