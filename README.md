@@ -7,7 +7,7 @@ Feito com Next.js, TypeScript e Tailwind CSS. O projeto é construído em partes
 | Parte | Branch | O que entra |
 |---|---|---|
 | 1 | `main` | Projeto base: fontes, logo, topo e rodapé |
-| 2 | `feat/catalogo` | Catálogo com filtro e página do produto |
+| 2 | `feat/catalogo` | Catálogo com filtro animado (GSAP Flip) e página do produto |
 | 3 | `feat/carrinho-whatsapp` | Carrinho e pedido pelo WhatsApp |
 | 4 | `feat/sanity` | Painel Sanity para a loja cadastrar produtos |
 | 5 | `feat/efeitos` | Animações com GSAP |
