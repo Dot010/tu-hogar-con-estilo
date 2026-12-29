@@ -31,4 +31,8 @@ export type Ajustes = {
   pagos: string;
   horario: string;
   retiro: string;
+  /** Formas de pagamento que aparecem em "Finalizar pedido" */
+  metodosPago: ("transferencia" | "mercadopago" | "efectivo" | "pix")[];
+  /** Países para onde a loja envia */
+  paisesEnvio: ("UY" | "BR")[];
 };

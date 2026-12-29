@@ -13,6 +13,7 @@ Feito com Next.js, TypeScript e Tailwind CSS. O projeto é construído em partes
 | 5 | `feat/efeitos` | Entrada animada, antes e depois, ambientes, trilho "Los más vendidos" e botão de luz (GSAP) |
 | 6 | `feat/asistente-ia` | Assistente no canto do site (IA com chave; respostas prontas sem chave) e WhatsApp no rodapé |
 | 7 | `chore/deploy` | Configuração da Netlify, robots.txt e sitemap para o Google, guia de publicação |
+| 8 | `feat/checkout` | Página "Finalizar pedido": envio ou retirada, endereço do Uruguai e do Brasil (CEP automático), pagamento com transferência, Mercado Pago, Pix ou efectivo |
 
 ## Rodar no computador
 
@@ -91,3 +92,20 @@ O arquivo `netlify.toml` já diz como construir o site. A Netlify instala sozinh
 - `/studio` abre e deixa entrar.
 - Mudar um preço no painel e ver no site (na hora, com webhook; em alguns minutos, sem).
 - `/robots.txt` e `/sitemap.xml` com o endereço certo.
+
+## Finalizar pedido (parte 8)
+
+O carrinho leva para `/pedido`, onde a cliente preenche:
+
+- **Datos:** nome, WhatsApp (Uruguai +598 ou Brasil +55) e e-mail opcional.
+- **Entrega:** envio a domicílio ou retirada.
+  - **Uruguai:** departamento (Rivera primeiro), cidade, rua, número, apto, bairro e código postal.
+  - **Brasil:** ao digitar o CEP, a rua, o bairro, a cidade e o estado se preenchem sozinhos (ViaCEP).
+- **Pago:** transferência, Mercado Pago, Pix ou efectivo (só para retirada).
+
+No fim, o pedido vai para o WhatsApp da loja com um código (ex.: `TH-7K2QF`), os produtos com link, o endereço e o pagamento.
+
+**No painel** (Ajustes de la tienda), a loja escolhe as **formas de pagamento** e os **países com envio**.
+
+**Demonstração:** com `NEXT_PUBLIC_PAGO_DEMO=1`, o Mercado Pago mostra um pagamento simulado ("no se cobra nada").
+No site de verdade, deixe vazio. O pagamento real com Mercado Pago (Checkout Pro) precisa da conta da loja.
