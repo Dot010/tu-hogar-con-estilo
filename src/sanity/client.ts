@@ -1,7 +1,7 @@
 import { createClient } from "next-sanity";
 import { apiVersion, dataset, projectId, sanityConfigurado } from "./env";
 
-/** Cliente só de leitura (useCdn: rápido e grátis). Quem escreve é a Yennifer, pelo /studio. */
+/** Cliente só de leitura. Sem CDN, para o site pegar a mudança logo depois do webhook (o Next já guarda em cache). */
 export const client = sanityConfigurado
-  ? createClient({ projectId, dataset, apiVersion, useCdn: true, perspective: "published" })
+  ? createClient({ projectId, dataset, apiVersion, useCdn: false, perspective: "published" })
   : null;
