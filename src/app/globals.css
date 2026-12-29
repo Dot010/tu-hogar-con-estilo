@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+/*
+  Tu Hogar con Estilo: cores do logo (grafite, bege e areia).
+  A classe "night" no <html> liga o modo noite (o botão de luz vem na parte de efeitos).
+*/
+:root {
+  --bg: #ffffff;
+  --ink: #2a2a2a;
+  --mut: #6f6a66;
+  --acc: #b08d6e;
+  --acct: #8a6748;
+  --sand: #f4efe9;
+  --line: #ece8e4;
+  --card: #faf8f5;
+  color-scheme: light;
+}
+
+html.night {
+  --bg: #1c1b1a;
+  --ink: #f2eee9;
+  --mut: #b9b2ac;
+  --acct: #d6b99c;
+  --sand: #262422;
+  --line: #3a3735;
+  --card: #232120;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-ink: var(--ink);
+  --color-mut: var(--mut);
+  --color-acc: var(--acc);
+  --color-acct: var(--acct);
+  --color-sand: var(--sand);
+  --color-line: var(--line);
+  --color-card: var(--card);
+  --font-sans: "Outfit", system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-weight: 300;
+  overflow-x: clip;
+}
+
+h1,
+h2 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  line-height: 1.05;
+}
+
+:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
