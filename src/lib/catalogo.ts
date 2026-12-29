@@ -2,7 +2,7 @@ import { cacheLife, cacheTag } from "next/cache";
 import { defineQuery } from "next-sanity";
 import { client } from "@/sanity/client";
 import type { TipoIlustracion } from "@/components/Ilustracion";
-import { CATEGORIAS, PRODUCTOS } from "./ejemplos";
+import { AJUSTES, CATEGORIAS, PRODUCTOS } from "./ejemplos";
 import type { Ajustes, Categoria, Producto } from "./tipos";
 
 export type { Ajustes, Categoria, Imagen, Producto } from "./tipos";
@@ -83,7 +83,7 @@ export async function getAjustes(): Promise<Ajustes> {
   "use cache";
   cacheLife("minutes");
   cacheTag("sanity");
-  if (!client) return AJUSTES_VACIOS;
+  if (!client) return AJUSTES;
   const a = await client.fetch<Partial<Ajustes> | null>(qAjustes);
   return { ...AJUSTES_VACIOS, ...Object.fromEntries(Object.entries(a ?? {}).filter(([, v]) => v != null)) };
 }

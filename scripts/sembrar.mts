@@ -8,7 +8,7 @@
   O token é secreto: fica só no .env.local, nunca no GitHub nem em mensagens.
 */
 import { createClient } from "@sanity/client";
-import { CATEGORIAS, PRODUCTOS } from "../src/lib/ejemplos.ts";
+import { AJUSTES, CATEGORIAS, PRODUCTOS } from "../src/lib/ejemplos.ts";
 
 const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID;
 const dataset = process.env.NEXT_PUBLIC_SANITY_DATASET || "production";
@@ -53,10 +53,7 @@ for (const p of PRODUCTOS) {
 tx.createIfNotExists({
   _id: "ajustes",
   _type: "ajustes",
-  envios: "Envíos a todo Uruguay. (Ejemplo: cambiar en el panel)",
-  pagos: "Transferencia bancaria o Mercado Pago. (Ejemplo: cambiar en el panel)",
-  retiro: "Se puede retirar coordinando por WhatsApp. (Ejemplo: cambiar en el panel)",
-  horario: "Lunes a sábado de 10 a 19 h. (Ejemplo: cambiar en el panel)",
+  ...AJUSTES,
 });
 
 const r = await tx.commit();

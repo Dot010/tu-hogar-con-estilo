@@ -11,7 +11,7 @@ Feito com Next.js, TypeScript e Tailwind CSS. O projeto é construído em partes
 | 3 | `feat/carrinho-whatsapp` | Carrinho (salvo no navegador) e pedido pronto pelo WhatsApp |
 | 4 | `feat/sanity` | Painel Sanity em /studio para a loja cadastrar produtos, categorias e ajustes |
 | 5 | `feat/efeitos` | Entrada animada, antes e depois, ambientes, trilho "Los más vendidos" e botão de luz (GSAP) |
-| 6 | `feat/asistente-ia` | Assistente que responde as clientes |
+| 6 | `feat/asistente-ia` | Assistente no canto do site (IA com chave; respostas prontas sem chave) e WhatsApp no rodapé |
 | 7 | `chore/deploy` | Publicação na Netlify e documentação final |
 
 ## Rodar no computador
@@ -52,3 +52,12 @@ Para atualizar na hora, em sanity.io/manage → **API → Webhooks → Create we
 - URL: `https://ENDERECO-DO-SITE/api/revalidar`
 - Dataset: `production`, Trigger on: Create, Update, Delete
 - Secret: uma senha longa qualquer, igual à de `SANITY_REVALIDATE_SECRET`
+
+## Assistente (parte 6)
+
+O chat "¿Te ayudo?" responde com os produtos, preços, estoque e ajustes do painel.
+
+- **Sem chave:** responde envíos, pagos, retiro, horario e produtos citados; o resto vai para o WhatsApp.
+- **Com IA:** crie uma chave em console.anthropic.com → API Keys e coloque em `ANTHROPIC_API_KEY` no `.env.local` (e nas variáveis da Netlify). É paga por uso.
+- Limite de 10 perguntas por minuto por pessoa, para ninguém gastar a conta.
+- O número do WhatsApp vai em `NEXT_PUBLIC_WHATSAPP` (só números, com 598).
