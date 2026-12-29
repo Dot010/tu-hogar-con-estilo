@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { CatalogoGrid } from "@/components/CatalogoGrid";
 import { getCategorias, getProductos } from "@/lib/catalogo";
+import { sanityConfigurado } from "@/sanity/env";
 
 export default async function Home() {
   const [productos, categorias] = await Promise.all([getProductos(), getCategorias()]);
@@ -27,7 +28,7 @@ export default async function Home() {
       <section id="productos" className="scroll-mt-20 py-[72px]">
         <div className="mx-auto max-w-[1240px] px-5">
           <h2 className="mb-6 text-[clamp(34px,5vw,50px)]">Productos</h2>
-          <CatalogoGrid productos={productos} categorias={categorias} />
+          <CatalogoGrid productos={productos} categorias={categorias} ejemplo={!sanityConfigurado} />
         </div>
       </section>
     </>
