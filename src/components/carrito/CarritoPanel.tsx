@@ -1,31 +1,14 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { linkWhatsapp, precio, urlProducto } from "@/lib/tienda";
-import { useCarrito, type ItemCarrito } from "./CarritoProvider";
-
-/** Monta a mensagem que vai pronta para o WhatsApp da loja. */
-export function mensajePedido(items: ItemCarrito[], total: number, nombre: string, zona: string) {
-  const lineas = items.map((i) => `• ${i.cantidad} × ${i.nombre} (${precio(i.precio * i.cantidad)})\n  ${urlProducto(i.slug)}`);
-  return [
-    "Hola! Quiero hacer este pedido:",
-    "",
-    ...lineas,
-    "",
-    `Total: ${precio(total)}`,
-    nombre.trim() ? `Nombre: ${nombre.trim()}` : null,
-    zona.trim() ? `Barrio / ciudad: ${zona.trim()}` : null,
-  ]
-    .filter((l) => l !== null)
-    .join("\n");
-}
+import { useEffect, useRef } from "react";
+import Link from "next/link";
+import { precio } from "@/lib/tienda";
+import { useCarrito } from "./CarritoProvider";
 
 /** Painel lateral do carrinho (usa o <dialog> do navegador: prende o foco e fecha com Esc). */
 export function CarritoPanel() {
   const { items, total, abierto, cerrar, cambiarCantidad, quitar, vaciar } = useCarrito();
   const dialogo = useRef<HTMLDialogElement>(null);
-  const [nombre, setNombre] = useState("");
-  const [zona, setZona] = useState("");
 
   useEffect(() => {
     const d = dialogo.current;
@@ -80,33 +63,23 @@ export function CarritoPanel() {
               ))}
             </ul>
 
-            <form
-              className="grid gap-3 border-t border-line px-5 py-5"
-              onSubmit={(e) => {
-                e.preventDefault();
-                window.open(linkWhatsapp(mensajePedido(items, total, nombre, zona)), "_blank", "noopener");
-              }}
-            >
+            <div className="grid gap-3 border-t border-line px-5 py-5">
               <div className="flex items-baseline justify-between">
-                <span>Total</span>
+                <span>Subtotal</span>
                 <span className="text-2xl font-normal">{precio(total)}</span>
               </div>
-              <label className="grid gap-1 text-sm text-mut">
-                Tu nombre (opcional)
-                <input id="carrito-nombre" value={nombre} onChange={(e) => setNombre(e.target.value)} autoComplete="name" className="h-11 rounded-xl border border-line bg-bg px-3 text-base text-ink" />
-              </label>
-              <label className="grid gap-1 text-sm text-mut">
-                Barrio o ciudad (opcional, para calcular el envío)
-                <input id="carrito-zona" value={zona} onChange={(e) => setZona(e.target.value)} autoComplete="address-level2" className="h-11 rounded-xl border border-line bg-bg px-3 text-base text-ink" />
-              </label>
-              <button type="submit" className="mt-1 flex h-12 items-center justify-center gap-2 rounded-full bg-ink font-normal text-bg">
-                Pedir por WhatsApp
-              </button>
-              <p className="text-[13px] text-mut">El pedido llega al WhatsApp de la tienda y ahí coordinan el pago y el envío.</p>
+              <Link
+                href="/pedido"
+                onClick={cerrar}
+                className="mt-1 flex h-12 items-center justify-center rounded-full bg-ink font-normal text-bg no-underline hover:bg-acct"
+              >
+                Finalizar pedido
+              </Link>
+              <p className="text-[13px] text-mut">Envío o retiro, y pago con transferencia, Mercado Pago o Pix.</p>
               <button type="button" onClick={vaciar} className="justify-self-start text-sm text-mut underline underline-offset-4">
                 Vaciar carrito
               </button>
-            </form>
+            </div>
           </>
         )}
       </div>

@@ -14,6 +14,8 @@ type Carrito = {
   total: number;
   unidades: number;
   abierto: boolean;
+  /** true depois de ler o carrinho salvo (evita mostrar "vacío" por um instante) */
+  listo: boolean;
   agregar: (item: Omit<ItemCarrito, "cantidad">) => void;
   cambiarCantidad: (slug: string, cantidad: number) => void;
   quitar: (slug: string) => void;
@@ -29,6 +31,7 @@ const CLAVE = "thce-carrito-v1";
 export function CarritoProvider({ children }: { children: React.ReactNode }) {
   const [items, setItems] = useState<ItemCarrito[]>([]);
   const [abierto, setAbierto] = useState(false);
+  const [listo, setListo] = useState(false);
   const cargado = useRef(false);
 
   useEffect(() => {
@@ -43,6 +46,7 @@ export function CarritoProvider({ children }: { children: React.ReactNode }) {
       // Sem localStorage (modo anônimo, por exemplo): o carrinho funciona, só não fica salvo.
     }
     cargado.current = true;
+    setListo(true);
   }, []);
 
   useEffect(() => {
@@ -74,8 +78,8 @@ export function CarritoProvider({ children }: { children: React.ReactNode }) {
   const valor = useMemo<Carrito>(() => {
     const total = items.reduce((s, i) => s + i.precio * i.cantidad, 0);
     const unidades = items.reduce((s, i) => s + i.cantidad, 0);
-    return { items, total, unidades, abierto, agregar, cambiarCantidad, quitar, vaciar, abrir, cerrar };
-  }, [items, abierto, agregar, cambiarCantidad, quitar, vaciar, abrir, cerrar]);
+    return { items, total, unidades, abierto, listo, agregar, cambiarCantidad, quitar, vaciar, abrir, cerrar };
+  }, [items, abierto, listo, agregar, cambiarCantidad, quitar, vaciar, abrir, cerrar]);
 
   return <CarritoContext.Provider value={valor}>{children}</CarritoContext.Provider>;
 }

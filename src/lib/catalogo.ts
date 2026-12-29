@@ -34,7 +34,7 @@ const CAMPOS_PRODUCTO = `
 const qCategorias = defineQuery(`*[_type == "categoria" && defined(slug.current)] | order(orden asc, nombre asc){ "slug": slug.current, nombre }`);
 const qProductos = defineQuery(`*[_type == "producto" && defined(slug.current)] | order(destacado desc, _createdAt desc){ ${CAMPOS_PRODUCTO} }`);
 const qProducto = defineQuery(`*[_type == "producto" && slug.current == $slug][0]{ ${CAMPOS_PRODUCTO} }`);
-const qAjustes = defineQuery(`*[_id == "ajustes"][0]{ envios, pagos, horario, retiro }`);
+const qAjustes = defineQuery(`*[_id == "ajustes"][0]{ envios, pagos, horario, retiro, metodosPago, paisesEnvio }`);
 
 type ProductoSanity = Omit<Producto, "ilustracion" | "medidas" | "imagenes"> & {
   medidas: string | null;
@@ -77,7 +77,14 @@ export async function getProducto(slug: string): Promise<Producto | null> {
   return p ? normalizar(p) : null;
 }
 
-const AJUSTES_VACIOS: Ajustes = { envios: "", pagos: "", horario: "", retiro: "" };
+const AJUSTES_VACIOS: Ajustes = {
+  envios: "",
+  pagos: "",
+  horario: "",
+  retiro: "",
+  metodosPago: ["transferencia", "mercadopago", "efectivo"],
+  paisesEnvio: ["UY"],
+};
 
 export async function getAjustes(): Promise<Ajustes> {
   "use cache";
@@ -85,7 +92,9 @@ export async function getAjustes(): Promise<Ajustes> {
   cacheTag("sanity");
   if (!client) return AJUSTES;
   const a = await client.fetch<Partial<Ajustes> | null>(qAjustes);
-  return { ...AJUSTES_VACIOS, ...Object.fromEntries(Object.entries(a ?? {}).filter(([, v]) => v != null)) };
+  // Campo vazio no painel = usa o padrão (uma lista vazia também).
+  const preenchidos = Object.entries(a ?? {}).filter(([, v]) => v != null && !(Array.isArray(v) && v.length === 0));
+  return { ...AJUSTES_VACIOS, ...Object.fromEntries(preenchidos) };
 }
 
 /** Texto curto do estoque para mostrar na página do produto. */

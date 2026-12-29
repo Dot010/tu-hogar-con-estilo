@@ -11,13 +11,13 @@ const BIENVENIDA = "¡Hola! Soy el asistente de la tienda. ¿En qué te ayudo?";
 
 /** Transforma "/productos/algo" do texto em link clicável. */
 function ConLinks({ texto, alClic }: { texto: string; alClic: () => void }) {
-  const partes = texto.split(/(\/productos\/[a-z0-9-]+)/g);
+  const partes = texto.split(/(\/productos\/[a-z0-9-]+|\/pedido\b)/g);
   return (
     <>
       {partes.map((p, i) =>
-        /^\/productos\/[a-z0-9-]+$/.test(p) ? (
+        /^\/productos\/[a-z0-9-]+$|^\/pedido$/.test(p) ? (
           <Link key={i} href={p} onClick={alClic} className="font-normal text-acct underline underline-offset-2">
-            ver producto
+            {p === "/pedido" ? "finalizar pedido" : "ver producto"}
           </Link>
         ) : (
           <span key={i}>{p}</span>
@@ -98,6 +98,7 @@ export function Asistente() {
         onClick={() => (abierto ? cerrar() : setAbierto(true))}
         aria-expanded={abierto}
         aria-controls="asistente"
+        data-asistente
         className="fixed bottom-5 right-5 z-30 flex h-14 items-center gap-2 rounded-full bg-ink px-5 font-normal text-bg shadow-lg hover:bg-acct"
       >
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
@@ -110,6 +111,7 @@ export function Asistente() {
         <div
           ref={panel}
           id="asistente"
+          data-asistente
           role="dialog"
           aria-labelledby="asistente-titulo"
           className="fixed inset-x-3 bottom-[88px] z-30 flex max-h-[min(560px,calc(100dvh-110px))] flex-col overflow-hidden rounded-[22px] border border-line bg-bg shadow-2xl sm:left-auto sm:right-5 sm:w-[380px]"

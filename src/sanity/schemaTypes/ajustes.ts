@@ -33,6 +33,37 @@ export const ajustes = defineType({
       description: "Ej.: Lunes a sábado de 10 a 19 h.",
       type: "string",
     }),
+    defineField({
+      name: "metodosPago",
+      title: "Formas de pago en la web",
+      description: "Las que aparecen al finalizar el pedido. El efectivo solo se ofrece para retiro.",
+      type: "array",
+      of: [{ type: "string" }],
+      options: {
+        list: [
+          { title: "Transferencia bancaria", value: "transferencia" },
+          { title: "Mercado Pago", value: "mercadopago" },
+          { title: "Pix", value: "pix" },
+          { title: "Efectivo al retirar", value: "efectivo" },
+        ],
+        layout: "grid",
+      },
+      initialValue: ["transferencia", "mercadopago", "efectivo"],
+    }),
+    defineField({
+      name: "paisesEnvio",
+      title: "Países con envío",
+      type: "array",
+      of: [{ type: "string" }],
+      options: {
+        list: [
+          { title: "Uruguay", value: "UY" },
+          { title: "Brasil", value: "BR" },
+        ],
+        layout: "grid",
+      },
+      initialValue: ["UY"],
+    }),
   ],
   preview: { prepare: () => ({ title: "Ajustes de la tienda" }) },
 });

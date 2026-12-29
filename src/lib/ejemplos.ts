@@ -56,4 +56,6 @@ export const AJUSTES: Ajustes = {
   pagos: "Transferencia bancaria o Mercado Pago. (Ejemplo: cambiar en el panel)",
   retiro: "Se puede retirar coordinando por WhatsApp. (Ejemplo: cambiar en el panel)",
   horario: "Lunes a sábado de 10 a 19 h. (Ejemplo: cambiar en el panel)",
+  metodosPago: ["transferencia", "mercadopago", "pix", "efectivo"],
+  paisesEnvio: ["UY", "BR"],
 };
