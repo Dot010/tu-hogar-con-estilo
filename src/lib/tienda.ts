@@ -11,6 +11,12 @@ export const TIENDA = {
   moneda: "UYU",
 };
 
+/** Endereço completo de um produto, para mandar no WhatsApp. */
+export function urlProducto(slug: string) {
+  const site = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, "");
+  return `${site}/productos/${slug}`;
+}
+
 /** Formata preço em pesos uruguaios: $U 1.290 */
 export function precio(valor: number) {
   return `$U ${valor.toLocaleString("es-UY")}`;
