@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { ProductoImagen } from "@/components/ProductoImagen";
 import { AgregarBoton } from "@/components/carrito/AgregarBoton";
 import { getCategorias, getProducto, getProductos, textoStock } from "@/lib/catalogo";
-import { linkWhatsapp, precio } from "@/lib/tienda";
+import { linkWhatsapp, precio, urlProducto } from "@/lib/tienda";
 import { sanityConfigurado } from "@/sanity/env";
 
 export async function generateStaticParams() {
@@ -96,7 +96,7 @@ async function ProductoDetalle({ params }: { params: PageProps<"/productos/[slug
           <div className="mt-2 flex flex-wrap gap-3">
             <AgregarBoton slug={p.slug} nombre={p.nombre} precio={p.precio} agotado={agotado} variante="grande" />
             <a
-              href={linkWhatsapp(`Hola! Me interesa el producto "${p.nombre}" (${precio(p.precio)}).`)}
+              href={linkWhatsapp(`Hola! Me interesa el producto "${p.nombre}" (${precio(p.precio)}).\n${urlProducto(p.slug)}`)}
               target="_blank"
               rel="noopener"
               className="inline-flex h-12 items-center rounded-full border border-ink px-7 font-normal text-ink no-underline"

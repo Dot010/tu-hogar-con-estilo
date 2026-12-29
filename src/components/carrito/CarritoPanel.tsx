@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { linkWhatsapp, precio } from "@/lib/tienda";
+import { linkWhatsapp, precio, urlProducto } from "@/lib/tienda";
 import { useCarrito, type ItemCarrito } from "./CarritoProvider";
 
 /** Monta a mensagem que vai pronta para o WhatsApp da loja. */
 export function mensajePedido(items: ItemCarrito[], total: number, nombre: string, zona: string) {
-  const lineas = items.map((i) => `• ${i.cantidad} × ${i.nombre} (${precio(i.precio * i.cantidad)})`);
+  const lineas = items.map((i) => `• ${i.cantidad} × ${i.nombre} (${precio(i.precio * i.cantidad)})\n  ${urlProducto(i.slug)}`);
   return [
     "Hola! Quiero hacer este pedido:",
     "",
