@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { ProductoImagen } from "@/components/ProductoImagen";
+import { AgregarBoton } from "@/components/carrito/AgregarBoton";
 import { getCategorias, getProducto, getProductos, textoStock } from "@/lib/catalogo";
 import { linkWhatsapp, precio } from "@/lib/tienda";
 
@@ -38,7 +39,7 @@ function Esqueleto() {
   return (
     <div className="mx-auto max-w-[1240px] px-5 py-10 sm:py-14" aria-busy="true" aria-label="Cargando producto">
       <div className="mb-8 h-4 w-32 rounded bg-sand" />
-      <div className="grid gap-10 md:grid-cols-2 md:gap-14">
+      <div data-producto className="grid gap-10 md:grid-cols-2 md:gap-14">
         <div className="aspect-square rounded-2xl bg-sand" />
         <div className="grid content-start gap-4">
           <div className="h-4 w-20 rounded bg-sand" />
@@ -90,11 +91,12 @@ async function ProductoDetalle({ params }: { params: PageProps<"/productos/[slug
             </p>
           )}
           <div className="mt-2 flex flex-wrap gap-3">
+            <AgregarBoton slug={p.slug} nombre={p.nombre} precio={p.precio} agotado={agotado} variante="grande" />
             <a
               href={linkWhatsapp(`Hola! Me interesa el producto "${p.nombre}" (${precio(p.precio)}).`)}
               target="_blank"
               rel="noopener"
-              className="inline-flex h-12 items-center rounded-full bg-ink px-7 font-normal text-bg no-underline"
+              className="inline-flex h-12 items-center rounded-full border border-ink px-7 font-normal text-ink no-underline"
             >
               {agotado ? "Consultar disponibilidad" : "Consultar por WhatsApp"}
             </a>

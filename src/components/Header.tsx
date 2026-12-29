@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Logo } from "./Logo";
+import { CarritoBoton } from "./carrito/CarritoBoton";
 
 const LINKS = [
   { href: "/#productos", label: "Productos" },
@@ -21,6 +22,9 @@ export function Header() {
             </Link>
           ))}
         </nav>
+        <div className="ml-auto sm:ml-0">
+          <CarritoBoton />
+        </div>
       </div>
     </header>
   );

@@ -15,7 +15,7 @@ export function ProductoImagen({ producto, sizes, prioridad = false, className =
   const foto = producto.imagenes[0];
   const fondo = producto.ilustracion?.fondo ?? "var(--sand)";
   return (
-    <div className={`relative grid aspect-square place-items-center overflow-hidden rounded-2xl ${className}`} style={{ background: fondo }}>
+    <div data-producto-img className={`relative grid aspect-square place-items-center overflow-hidden rounded-2xl ${className}`} style={{ background: fondo }}>
       {foto ? (
         <Image src={foto.url} alt={foto.alt} fill sizes={sizes} priority={prioridad} className="object-cover" />
       ) : producto.ilustracion ? (

@@ -7,6 +7,7 @@ import { Flip } from "gsap/Flip";
 import type { Categoria, Producto } from "@/lib/catalogo";
 import { precio } from "@/lib/tienda";
 import { ProductoImagen } from "./ProductoImagen";
+import { AgregarBoton } from "./carrito/AgregarBoton";
 
 gsap.registerPlugin(Flip);
 
@@ -97,7 +98,7 @@ export function CatalogoGrid({ productos, categorias }: Props) {
         {productos.map((p) => {
           const visible = filtro === "todos" || p.categoria === filtro;
           return (
-            <li key={p.slug} data-flip-id={p.slug} className={`relative ${visible ? "" : "hidden"}`}>
+            <li key={p.slug} data-flip-id={p.slug} data-producto className={`relative ${visible ? "" : "hidden"}`}>
               <ProductoImagen producto={p} sizes={grande ? "(min-width: 768px) 50vw, 100vw" : "(min-width: 768px) 25vw, 50vw"} />
               <h3 className="mt-3 text-base font-normal">
                 {/* O link cobre o card inteiro (::after), mas só o nome é lido pelo leitor de tela */}
@@ -106,7 +107,9 @@ export function CatalogoGrid({ productos, categorias }: Props) {
                 </Link>
               </h3>
               <p className="text-acct">{precio(p.precio)}</p>
-              {p.stock === 0 && <p className="text-sm text-mut">Sin stock</p>}
+              <div className="mt-2">
+                <AgregarBoton slug={p.slug} nombre={p.nombre} precio={p.precio} agotado={p.stock === 0} />
+              </div>
             </li>
           );
         })}
