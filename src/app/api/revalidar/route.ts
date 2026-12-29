@@ -14,6 +14,7 @@ export async function POST(req: NextRequest) {
   const { isValidSignature } = await parseBody(req, segredo, true);
   if (!isValidSignature) return NextResponse.json({ ok: false, motivo: "assinatura inválida" }, { status: 401 });
 
-  revalidateTag("sanity", "max");
+  // expire: 0 = a próxima visita já busca os dados novos (sem mostrar a versão antiga antes).
+  revalidateTag("sanity", { expire: 0 });
   return NextResponse.json({ ok: true });
 }
