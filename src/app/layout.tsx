@@ -8,6 +8,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { CarritoProvider } from "@/components/carrito/CarritoProvider";
 import { CarritoPanel } from "@/components/carrito/CarritoPanel";
+import { Asistente } from "@/components/asistente/Asistente";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
@@ -46,6 +47,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </main>
           <Footer />
           <CarritoPanel />
+          <Asistente />
         </CarritoProvider>
       </body>
     </html>

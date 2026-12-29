@@ -2,7 +2,7 @@
   Produtos de exemplo. Aparecem enquanto o Sanity não está configurado,
   e o script "npm run sembrar" usa esta mesma lista para preencher o painel.
 */
-import type { Categoria, Producto } from "./tipos";
+import type { Ajustes, Categoria, Producto } from "./tipos";
 import type { TipoIlustracion } from "../components/Ilustracion";
 
 export const CATEGORIAS: Categoria[] = [
@@ -49,3 +49,11 @@ export const PRODUCTOS: Producto[] = [
   P("potus", "Potus", "plantas", 780, "planta", "#8fa07e", "#eef0ea", "Planta colgante, linda en estantes altos.", { stock: 8 }),
   P("set-de-tazas", "Set de tazas", "cocina", 1390, "caneca", "#2a2a2a", "#f1ede8", "Cuatro tazas de cerámica esmaltada en tonos neutros.", { stock: 3 }),
 ];
+
+/** Informações da loja de exemplo (o assistente usa enquanto o painel não estiver configurado). */
+export const AJUSTES: Ajustes = {
+  envios: "Envíos a todo Uruguay. (Ejemplo: cambiar en el panel)",
+  pagos: "Transferencia bancaria o Mercado Pago. (Ejemplo: cambiar en el panel)",
+  retiro: "Se puede retirar coordinando por WhatsApp. (Ejemplo: cambiar en el panel)",
+  horario: "Lunes a sábado de 10 a 19 h. (Ejemplo: cambiar en el panel)",
+};
